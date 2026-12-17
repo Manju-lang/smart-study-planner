@@ -1,0 +1,9 @@
+﻿*.class
+out/
+dist/
+out-test/
+.env
+.env.*
+!.env.example
+
+data/

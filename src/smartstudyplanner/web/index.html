@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>Orbit — Smart Study Planner</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" data-page="dashboard" href="#dashboard" aria-label="Orbit home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>orbit<span class="brand-period">.</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link" data-page="dashboard" href="#dashboard"><span class="nav-icon">⌂</span><span>Overview</span></a>
+        <a class="nav-link" data-page="subjects" href="#subjects"><span class="nav-icon">◈</span><span>Subjects</span></a>
+        <a class="nav-link" data-page="tasks" href="#tasks"><span class="nav-icon">▤</span><span>Tasks</span><span class="nav-count" id="open-task-count">0</span></a>
+        <a class="nav-link" data-page="scheduler" href="#scheduler"><span class="nav-icon">▦</span><span>Scheduler</span></a>
+        <a class="nav-link" data-page="timer" href="#timer"><span class="nav-icon">◷</span><span>Focus timer</span></a>
+        <a class="nav-link" data-page="progress" href="#progress"><span class="nav-icon">⌁</span><span>Progress</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip">
+        <div class="tip-orb">✦</div>
+        <strong>Small steps add up.</strong>
+        <p>One focused session at a time.</p>
+        <button class="text-button" data-go="timer">Start a focus session <span aria-hidden="true">→</span></button>
+      </div>
+      <button class="profile-button" id="profile-open" type="button">
+        <span class="avatar" id="profile-initials">ST</span>
+        <span class="profile-copy"><strong id="profile-name">Student</strong><small>Study profile</small></span>
+        <span class="profile-more" aria-hidden="true">···</span>
+      </button>
+    </aside>
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong id="page-label">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="global-search" type="search" placeholder="Search tasks…" aria-label="Search tasks">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <span class="topbar-divider"></span>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+          <button class="topbar-avatar" id="profile-open-top" type="button" aria-label="Open study profile">ST</button>
+        </div>
+      </header>
+      <section class="page-content" id="page-content" aria-live="polite">
+        <div class="loading-state"><span class="spinner"></span><span>Loading your planner…</span></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="form-dialog" id="entity-dialog">
+    <form id="entity-form" method="dialog">
+      <div class="dialog-heading">
+        <div><span class="eyebrow" id="entity-eyebrow">YOUR WORKSPACE</span><h2 id="entity-title">Add subject</h2></div>
+        <button class="icon-button dialog-close" type="button" data-dialog-close aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-fields" id="entity-fields"></div>
+      <div class="dialog-error" id="entity-error" role="alert"></div>
+      <div class="dialog-actions"><button class="button button-quiet" type="button" data-dialog-close>Cancel</button><button class="button button-primary" id="entity-submit" type="submit">Save</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="form-dialog profile-dialog" id="profile-dialog">
+    <form id="profile-form" method="dialog">
+      <div class="dialog-heading">
+        <div><span class="eyebrow">YOUR WORKSPACE</span><h2>Study profile</h2></div>
+        <button class="icon-button dialog-close" type="button" data-dialog-close aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-fields">
+        <label class="field"><span>Your name</span><input name="name" required minlength="2" maxlength="50"></label>
+        <label class="field"><span>Daily study goal</span><div class="input-suffix"><input name="dailyGoalHours" type="number" min="0.5" max="16" step="0.5" required><span>hours</span></div></label>
+      </div>
+      <div class="dialog-error" id="profile-error" role="alert"></div>
+      <div class="dialog-actions"><button class="button button-quiet" type="button" data-dialog-close>Cancel</button><button class="button button-primary" type="submit">Save profile</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
